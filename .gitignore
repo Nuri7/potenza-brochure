@@ -1,0 +1,6 @@
+# Source PDFs (too large for GitHub)
+info/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db

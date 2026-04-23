@@ -1,0 +1,877 @@
+/* =========================================================
+   POTENZA BROCHURE — Design System & A4 Print Layout
+   Nova Skin Professionals · 2026
+   ========================================================= */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/* --- Design Tokens --- */
+:root {
+  /* Potenza Brand */
+  --potenza-teal: #00B5AD;
+  --potenza-teal-dark: #009A93;
+  --potenza-teal-light: #E0F7F5;
+  --potenza-teal-10: rgba(0, 181, 173, 0.10);
+  --potenza-teal-20: rgba(0, 181, 173, 0.20);
+
+  /* Nova Skin Brand */
+  --nova-gold: #9B7E5D;
+  --nova-gold-light: #C9A84C;
+  --nova-beige: #F5F0E8;
+  --nova-navy: #0A1628;
+
+  /* Neutrals */
+  --text-dark: #1A1A1A;
+  --text-body: #333333;
+  --text-muted: #666666;
+  --text-caption: #888888;
+  --bg-white: #FFFFFF;
+  --bg-light: #F8F9FA;
+  --bg-warm: #FAFAF8;
+  --border-light: #E5E5E5;
+  --border-medium: #D0D0D0;
+
+  /* Typography */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* A4 Dimensions */
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --page-padding-x: 18mm;
+  --page-padding-y: 16mm;
+
+  /* Spacing Scale */
+  --space-xs: 2mm;
+  --space-sm: 4mm;
+  --space-md: 6mm;
+  --space-lg: 10mm;
+  --space-xl: 16mm;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 10.5pt;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-body);
+  background: #E8E8E8;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Page Container --- */
+.page {
+  width: var(--page-width);
+  height: var(--page-height);
+  margin: 10mm auto;
+  background: var(--bg-white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  page-break-after: always;
+  page-break-inside: avoid;
+}
+
+.page-inner {
+  padding: var(--page-padding-y) var(--page-padding-x);
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Page Numbers --- */
+.page-number {
+  position: absolute;
+  bottom: 8mm;
+  right: var(--page-padding-x);
+  font-family: var(--font-heading);
+  font-size: 8pt;
+  color: var(--text-caption);
+  letter-spacing: 0.5px;
+}
+
+/* --- Nova Skin Header Logo (small, top-right on each page) --- */
+.page-logo {
+  position: absolute;
+  top: 8mm;
+  right: var(--page-padding-x);
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  z-index: 10;
+}
+
+.page-logo img {
+  width: 8mm;
+  height: 8mm;
+  border-radius: 50%;
+}
+
+.page-logo span {
+  font-family: var(--font-heading);
+  font-size: 6.5pt;
+  font-weight: 500;
+  color: var(--nova-gold);
+  letter-spacing: 0.3px;
+}
+
+/* --- Potenza Footer Mark --- */
+.page-footer-mark {
+  position: absolute;
+  bottom: 8mm;
+  left: var(--page-padding-x);
+}
+
+.page-footer-mark img {
+  height: 4mm;
+  opacity: 0.4;
+}
+
+/* --- Typography --- */
+.heading-xl {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 28pt;
+  line-height: 1.15;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+}
+
+.heading-lg {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20pt;
+  line-height: 1.2;
+  color: var(--text-dark);
+  letter-spacing: -0.3px;
+}
+
+.heading-md {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14pt;
+  line-height: 1.3;
+  color: var(--text-dark);
+}
+
+.heading-sm {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 11pt;
+  line-height: 1.35;
+  color: var(--text-dark);
+}
+
+.heading-xs {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 9pt;
+  line-height: 1.4;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.body-text {
+  font-size: 9.5pt;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.body-sm {
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.caption {
+  font-size: 7.5pt;
+  line-height: 1.4;
+  color: var(--text-caption);
+}
+
+/* --- Teal Accent Bar --- */
+.accent-bar {
+  width: 30mm;
+  height: 1.2mm;
+  background: var(--potenza-teal);
+  border-radius: 1mm;
+  margin-bottom: var(--space-sm);
+}
+
+.accent-bar-short {
+  width: 15mm;
+  height: 1mm;
+  background: var(--potenza-teal);
+  border-radius: 1mm;
+  margin-bottom: var(--space-xs);
+}
+
+/* --- Section Title Block --- */
+.section-title {
+  margin-bottom: var(--space-md);
+}
+
+.section-title .label {
+  font-family: var(--font-heading);
+  font-size: 7pt;
+  font-weight: 600;
+  color: var(--potenza-teal);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1.5mm;
+}
+
+/* --- Cards & Boxes --- */
+.card {
+  background: var(--bg-light);
+  border-radius: 3mm;
+  padding: var(--space-md);
+}
+
+.card-teal {
+  background: var(--potenza-teal);
+  color: white;
+  border-radius: 3mm;
+  padding: var(--space-md);
+}
+
+.card-teal .heading-sm,
+.card-teal .heading-md,
+.card-teal .heading-lg {
+  color: white;
+}
+
+.card-teal .body-text,
+.card-teal .body-sm {
+  color: rgba(255,255,255,0.9);
+}
+
+.card-outline {
+  border: 0.3mm solid var(--border-light);
+  border-radius: 3mm;
+  padding: var(--space-md);
+}
+
+.card-warm {
+  background: var(--nova-beige);
+  border-radius: 3mm;
+  padding: var(--space-md);
+}
+
+/* --- Grid Layouts --- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-md);
+}
+
+.grid-1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-md);
+}
+
+/* --- Tables --- */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+}
+
+.spec-table th {
+  background: var(--potenza-teal);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 7pt;
+  padding: 2mm 2.5mm;
+  text-align: left;
+  letter-spacing: 0.3px;
+}
+
+.spec-table td {
+  padding: 1.8mm 2.5mm;
+  border-bottom: 0.2mm solid var(--border-light);
+  vertical-align: top;
+  font-size: 7pt;
+  line-height: 1.4;
+}
+
+.spec-table tr:nth-child(even) td {
+  background: var(--bg-light);
+}
+
+.spec-table .highlight-col {
+  background: var(--potenza-teal-10) !important;
+  font-weight: 600;
+  color: var(--potenza-teal-dark);
+}
+
+/* --- Stat Blocks --- */
+.stat-block {
+  text-align: center;
+  padding: var(--space-sm);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24pt;
+  color: var(--potenza-teal);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 7.5pt;
+  color: var(--text-muted);
+  margin-top: 1mm;
+}
+
+/* --- Before/After --- */
+.ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2mm;
+  margin-bottom: var(--space-sm);
+}
+
+.ba-pair img {
+  width: 100%;
+  border-radius: 2mm;
+  object-fit: cover;
+}
+
+.ba-label {
+  font-family: var(--font-heading);
+  font-size: 6.5pt;
+  font-weight: 600;
+  text-align: center;
+  padding: 1mm;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ba-label.before {
+  color: var(--text-muted);
+}
+
+.ba-label.after {
+  color: var(--potenza-teal);
+}
+
+/* --- Icon Features --- */
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+  margin-bottom: var(--space-sm);
+}
+
+.feature-icon {
+  width: 8mm;
+  height: 8mm;
+  min-width: 8mm;
+  background: var(--potenza-teal-10);
+  border-radius: 2mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12pt;
+}
+
+.feature-number {
+  width: 8mm;
+  height: 8mm;
+  min-width: 8mm;
+  background: var(--potenza-teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+/* --- TOC Styles --- */
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  padding: 2.5mm 0;
+  border-bottom: 0.15mm dotted var(--border-light);
+}
+
+.toc-number {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14pt;
+  color: var(--potenza-teal);
+  min-width: 12mm;
+}
+
+.toc-title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 10pt;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 0.3mm dotted var(--border-light);
+  margin: 0 3mm;
+  min-width: 10mm;
+}
+
+.toc-page {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 10pt;
+  color: var(--potenza-teal);
+  min-width: 8mm;
+  text-align: right;
+}
+
+/* --- Bullet Lists --- */
+.bullet-list {
+  list-style: none;
+  padding: 0;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 4mm;
+  margin-bottom: 1.5mm;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+
+.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2mm;
+  width: 1.5mm;
+  height: 1.5mm;
+  background: var(--potenza-teal);
+  border-radius: 50%;
+}
+
+/* --- Dividers --- */
+.divider {
+  height: 0.2mm;
+  background: var(--border-light);
+  margin: var(--space-md) 0;
+}
+
+.divider-teal {
+  height: 0.5mm;
+  background: var(--potenza-teal);
+  margin: var(--space-md) 0;
+}
+
+/* --- Tags / Badges --- */
+.tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 6.5pt;
+  font-weight: 600;
+  padding: 0.8mm 2.5mm;
+  border-radius: 1mm;
+  letter-spacing: 0.3px;
+}
+
+.tag-teal {
+  background: var(--potenza-teal);
+  color: white;
+}
+
+.tag-outline {
+  border: 0.3mm solid var(--potenza-teal);
+  color: var(--potenza-teal);
+}
+
+/* --- CTA Button --- */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  background: var(--potenza-teal);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 10pt;
+  padding: 3mm 8mm;
+  border-radius: 2mm;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+}
+
+/* --- Tip Grid (Page 5) --- */
+.tip-card {
+  background: var(--bg-light);
+  border-radius: 2mm;
+  padding: 2mm;
+  text-align: center;
+}
+
+.tip-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 1.5mm;
+  margin-bottom: 1.5mm;
+  background: white;
+}
+
+.tip-card .tip-name {
+  font-family: var(--font-heading);
+  font-size: 6pt;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+
+.tip-card .tip-desc {
+  font-size: 5.5pt;
+  color: var(--text-muted);
+  line-height: 1.3;
+  margin-top: 0.5mm;
+}
+
+/* --- Contact Info --- */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin-bottom: 2.5mm;
+}
+
+.contact-icon {
+  font-size: 11pt;
+  width: 6mm;
+  text-align: center;
+}
+
+.contact-text {
+  font-size: 9pt;
+  color: var(--text-body);
+}
+
+/* =============================================
+   PAGE-SPECIFIC STYLES
+   ============================================= */
+
+/* --- PAGE 1: Cover --- */
+.page-cover {
+  background: linear-gradient(180deg, #000000 0%, #0D1B2A 50%, #1A2D42 100%);
+  color: white;
+}
+
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 0 10mm;
+}
+
+.cover-device {
+  width: 75mm;
+  margin: 0 auto 8mm;
+  filter: drop-shadow(0 5mm 15mm rgba(0,181,173,0.3));
+}
+
+.cover-potenza-logo {
+  width: 60mm;
+  margin-bottom: 5mm;
+}
+
+.cover-title {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 13pt;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 3mm;
+}
+
+.cover-subtitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18pt;
+  color: var(--potenza-teal);
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+.cover-nova-logo {
+  position: absolute;
+  bottom: 12mm;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.cover-nova-logo img {
+  width: 10mm;
+  height: 10mm;
+  border-radius: 50%;
+}
+
+.cover-nova-logo span {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 9pt;
+  color: var(--nova-gold-light);
+  letter-spacing: 1px;
+}
+
+.cover-tagline {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 8pt;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 4mm;
+}
+
+.cover-teal-line {
+  width: 40mm;
+  height: 0.5mm;
+  background: var(--potenza-teal);
+  margin: 4mm auto;
+}
+
+/* --- PAGE 2: TOC --- */
+.toc-header {
+  margin-bottom: var(--space-lg);
+}
+
+.toc-device-watermark {
+  position: absolute;
+  right: -10mm;
+  bottom: 20mm;
+  width: 80mm;
+  opacity: 0.06;
+}
+
+/* --- PAGE 10: Back Cover --- */
+.page-back {
+  background: linear-gradient(160deg, #0A1628 0%, #152238 60%, #1A2D42 100%);
+  color: white;
+}
+
+.back-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.back-nova-logo {
+  width: 25mm;
+  height: 25mm;
+  border-radius: 50%;
+  margin-bottom: 5mm;
+}
+
+.back-brand {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16pt;
+  color: var(--nova-gold-light);
+  letter-spacing: 1px;
+  margin-bottom: 2mm;
+}
+
+.back-tagline {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 9pt;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12mm;
+}
+
+.back-divider {
+  width: 30mm;
+  height: 0.3mm;
+  background: rgba(255,255,255,0.2);
+  margin: 6mm auto;
+}
+
+.back-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin-bottom: 3mm;
+  font-size: 9pt;
+  color: rgba(255,255,255,0.8);
+}
+
+.back-contact-item .icon {
+  font-size: 11pt;
+  width: 6mm;
+  text-align: center;
+}
+
+.back-qr {
+  margin-top: 8mm;
+}
+
+.back-qr img {
+  width: 22mm;
+  height: 22mm;
+  margin: 0 auto 2mm;
+  border-radius: 2mm;
+  background: white;
+  padding: 1.5mm;
+}
+
+.back-potenza-logo {
+  position: absolute;
+  bottom: 12mm;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 35mm;
+  opacity: 0.3;
+}
+
+/* --- Toolbar (screen only) --- */
+.toolbar {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.toolbar button {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-pdf {
+  background: var(--potenza-teal);
+  color: white;
+}
+
+.btn-pdf:hover {
+  background: var(--potenza-teal-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0,181,173,0.3);
+}
+
+.btn-lang {
+  background: var(--nova-navy);
+  color: var(--nova-gold-light);
+}
+
+.btn-lang:hover {
+  background: #0F1E33;
+  transform: translateY(-1px);
+}
+
+/* --- Flex Utilities --- */
+.flex-grow { flex: 1; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-teal { color: var(--potenza-teal) !important; }
+.text-gold { color: var(--nova-gold) !important; }
+.text-white { color: white !important; }
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.pt-sm { padding-top: var(--space-sm); }
+
+/* Full-width image on a page */
+.full-width-img {
+  width: calc(100% + 2 * var(--page-padding-x));
+  margin-left: calc(-1 * var(--page-padding-x));
+}
+
+/* --- Print Styles --- */
+@media print {
+  body {
+    background: white;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .toolbar {
+    display: none !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
